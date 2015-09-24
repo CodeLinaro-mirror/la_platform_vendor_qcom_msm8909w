@@ -9,6 +9,8 @@ TARGET_USES_GRALLOC1 := true
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
 endif #TARGET_USES_QCOM_BSP
+# Flag to be used when applicable for both LW and LAW
+TARGET_SUPPORTS_WEARABLES := true
 
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
