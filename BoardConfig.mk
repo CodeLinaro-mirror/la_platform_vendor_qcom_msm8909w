@@ -160,8 +160,11 @@ endif
 
 #TARGET_VB_NOT_ENABLED := true
 
+#Enable SSC Feature
+TARGET_USES_SSC := true
+
 # Enable sensor multi HAL
-USE_SENSOR_MULTI_HAL := true
+USE_SENSOR_MULTI_HAL := false
 
 #Disable SSC Feature
 TARGET_USES_SSC := false
