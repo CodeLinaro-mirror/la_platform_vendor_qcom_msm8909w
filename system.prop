@@ -218,3 +218,5 @@ ro.emmc_size=8GB
 
 #Split A2DP
 persist.bt.enable.splita2dp=false
+#DPI change for 8909 wearables
+ro.sf.lcd_density=160
