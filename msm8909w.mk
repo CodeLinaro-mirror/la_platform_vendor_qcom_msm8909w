@@ -155,6 +155,16 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8909w/WCNSS_wlan_dictionary.dat:persist/WCNSS_wlan_dictionary.dat \
     device/qcom/msm8909w/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin
 
+# Sensor HAL conf file
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8909w/sensors/hals.conf:system/etc/sensors/hals.conf
+
+# Set hardware type to watch
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8909w/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml
+
+PRODUCT_CHARACTERISTICS := nosdcard,watch
+
 PRODUCT_PACKAGES += \
     wpa_supplicant_overlay.conf \
     p2p_supplicant_overlay.conf
