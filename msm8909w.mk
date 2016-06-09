@@ -5,6 +5,7 @@ $(call inherit-product, device/qcom/msm8909/msm8909.mk)
 -include $(QCPATH)/common/config/qtic-config.mk
 
 TARGET_USES_QCOM_BSP := false
+TARGET_USES_NQ_NFC := false
 
 $(call inherit-product, device/google/clockwork/build/clockwork_google.mk)
 # include clockwork-services, if present (for full-source PDK builds)
