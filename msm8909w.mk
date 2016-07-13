@@ -20,6 +20,9 @@ TARGET_USES_NQ_NFC := false
 # Flag to be used when applicable for both LW and LAW
 TARGET_SUPPORTS_WEARABLES := true
 
+#for n compilation
+MALLOC_SVELTE := true
+
 #QTIC flag
 -include $(QCPATH)/common/config/qtic-config.mk
 
@@ -46,12 +49,12 @@ endif
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
 
-PRODUCT_BOOT_JARS += tcmiface
+#PRODUCT_BOOT_JARS += tcmiface
 #PRODUCT_BOOT_JARS += qcmediaplayer
 
 ifneq ($(strip $(QCPATH)),)
-PRODUCT_BOOT_JARS += com.qti.dpmframework
-PRODUCT_BOOT_JARS += dpmapi
+#PRODUCT_BOOT_JARS += com.qti.dpmframework
+#PRODUCT_BOOT_JARS += dpmapi
 endif
 
 # Feature definition files for msm8909w
@@ -88,7 +91,7 @@ PRODUCT_PACKAGES += oem-services
 PRODUCT_PACKAGES += libsubsystem_control
 PRODUCT_PACKAGES += libSubSystemShutdown
 ifneq ($(strip $(QCPATH)),)
-PRODUCT_BOOT_JARS += com.qti.location.sdk
+#Fixme: part of LAW bringup PRODUCT_BOOT_JARS += com.qti.location.sdk
 endif
 
 PRODUCT_PACKAGES += wcnss_service
