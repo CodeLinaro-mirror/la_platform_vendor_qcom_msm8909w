@@ -49,7 +49,7 @@ endif
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
 
-#PRODUCT_BOOT_JARS += tcmiface
+PRODUCT_BOOT_JARS += tcmiface
 #PRODUCT_BOOT_JARS += qcmediaplayer
 
 ifneq ($(strip $(QCPATH)),)
