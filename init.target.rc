@@ -156,6 +156,12 @@ service per_mgr /system/bin/pm-service
     user system
     group system net_raw
 
+service perffeedbackd /system/vendor/bin/perffeedbackd
+   class main
+   user system
+   group system
+   disabled
+
 on property:init.svc.surfaceflinger=stopped
     stop ppd
 
