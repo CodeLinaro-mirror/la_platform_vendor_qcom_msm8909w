@@ -54,6 +54,8 @@ PRODUCT_BOOT_JARS += com.qti.dpmframework
 PRODUCT_BOOT_JARS += dpmapi
 endif
 
+PRODUCT_BOOT_JARS += qcom.fmradio
+
 # Feature definition files for msm8909w
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.output.xml:system/etc/permissions/android.hardware.audio.output.xml \
