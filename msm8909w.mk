@@ -20,6 +20,9 @@ TARGET_USES_NQ_NFC := true
 # Flag to be used when applicable for both LW and LAW
 TARGET_SUPPORTS_WEARABLES := true
 
+# Enable features in video HAL that can compile only on this platform
+TARGET_USES_MEDIA_EXTENSIONS := true
+
 #for n compilation
 MALLOC_SVELTE := true
 
