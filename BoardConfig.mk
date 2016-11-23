@@ -156,5 +156,9 @@ FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
 #add suffix variable to uniquely identify the board
 TARGET_BOARD_SUFFIX := w
 
+PRODUCT_PROPERTY_OVERRIDES += \
+  dalvik.vm.dex2oat-threads=4 \
+  dalvik.vm.boot-dex2oat-threads=4
+
 # Control flag between KM versions
 TARGET_HW_KEYMASTER_V03 := false
