@@ -30,19 +30,5 @@
 
 
 <resources>
-   <style name="PreferenceTheme" parent="@android:style/Theme.DeviceDefault.Settings">
-       <item name="@android:preferenceStyle">@style/Preference</item>
-       <item name="@android:editTextPreferenceStyle">@style/EditTextPreference</item>
-       <item name="@dropdownPreferenceStyle">@style/Preference.DropDown.Material</item>
-       <item name="android:textViewStyle">@style/PreferenceTextStyle</item>
-       <item name="@android:preferenceFragmentStyle">@style/PreferenceFragmentStyle</item>
-       <item name="apnPreferenceStyle">@style/ApnPreference</item>
-   </style>
 
-   <style name="PreferenceTextStyle" parent="@android:style/Widget.TextView">
-        <item name="android:textColor">@android:color/black</item>
-        <item name="android:fontFamily">sans-serif-condensed</item>
-        <item name="android:hyphenationFrequency">normal</item>
-        <item name="android:breakStrategy">balanced</item>
-    </style>
 </resources>
