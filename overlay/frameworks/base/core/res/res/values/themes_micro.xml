@@ -38,7 +38,9 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <item name="windowFullscreen">true</item>
         <item name="windowActivityTransitions">true</item>
         <item name="listPopupWindowStyle">@style/Widget.Material.ListPopupWindow</item>
-	<item name="textViewStyle">@style/Widget.Micro.TextView</item>
+        <item name="textViewStyle">@style/Widget.Micro.TextView</item>
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColorPrimary">@android:color/black</item>
     </style>
     <style name="Widget.Micro.TextView">
         <item name="fontFamily">sans-serif-condensed</item>
