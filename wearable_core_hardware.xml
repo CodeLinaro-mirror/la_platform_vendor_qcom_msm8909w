@@ -37,4 +37,5 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
     <!-- basic system services -->
     <feature name="android.software.home_screen" />
+    <feature name="android.software.voice_recognizers" />
 </permissions>
