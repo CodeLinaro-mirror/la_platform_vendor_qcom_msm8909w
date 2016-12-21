@@ -33,7 +33,7 @@
          circular reveal animation for a new outgoing call to work correctly. We don't just use
          Theme.Black.NoTitleBar directly, since we want any popups or dialogs from the
          InCallActivity to have the correct Material style. -->
-    <style name="Theme.InCallScreen" parent="@android:style/Theme.Material.Light">
+    <style name="Theme.InCallScreen" parent="@android:style/Theme.NoTitleBar.Fullscreen">
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowIsTranslucent">false</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -42,9 +42,9 @@
         <item name="android:textColorPrimary">@color/incall_call_banner_text_color</item>
         <item name="android:colorPrimaryDark">@color/dialer_theme_color_dark</item>
         <item name="android:popupMenuStyle">@style/InCallPopupMenuStyle</item>
-        <item name="android:actionBarStyle">@style/InCallActionBarStyle</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:layout_marginTop">2dp</item>
         <item name="android:buttonStyleToggle">@style/InCallCompoundButton</item>
-        <item name="android:layout_marginTop">-8dp</item>
         <item name="android:alertDialogTheme">@android:style/Theme.Material.Light.Dialog.Alert</item>
     </style>
 
