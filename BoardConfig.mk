@@ -163,3 +163,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Control flag between KM versions
 TARGET_HW_KEYMASTER_V03 := false
+
+# enable FIFO UI scheduling by default
+PRODUCT_PROPERTY_OVERRIDES += \
+  sys.use_fifo_ui=1
