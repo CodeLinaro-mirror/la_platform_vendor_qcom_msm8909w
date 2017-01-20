@@ -41,7 +41,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
        <style name="Theme.Material.Light.NoActionBar">
        <item name="windowFullscreen">true</item>
     </style>
-
+    <style name="AlertDialog.Material" parent="AlertDialog.Material.Light">
+        <item name="scrollHorizontally">true</item>
+        <item name="textAppearance">@style/TextAppearance.Material.DialogWindowTitle</item>
+    </style>
     <style name="DialogWindowTitle.Material">
         <item name="maxLines">1</item>
         <item name="scrollHorizontally">true</item>
