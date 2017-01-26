@@ -33,32 +33,5 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
      for different hardware and product builds.  Do not translate. -->
 
 <resources>
-    <style name="Theme.Material">
-        <item name="windowNoTitle">true</item>
-        <item name="windowFullscreen">true</item>
-        <item name="windowActionBar">false</item>
-    </style>
-       <style name="Theme.Material.Light.NoActionBar">
-       <item name="windowFullscreen">true</item>
-    </style>
-    <style name="AlertDialog.Material" parent="AlertDialog.Material.Light">
-        <item name="scrollHorizontally">true</item>
-        <item name="textAppearance">@style/TextAppearance.Material.DialogWindowTitle</item>
-    </style>
-    <style name="DialogWindowTitle.Material">
-        <item name="maxLines">1</item>
-        <item name="scrollHorizontally">true</item>
-        <item name="textAppearance">@style/TextAppearance.Material.DialogWindowTitle</item>
-    </style>
-
-    <style name="TextAppearance.Material">
-        <item name="textSize">20sp</item>
-        <item name="fontFamily">sans-serif-condensed-light</item>
-    </style>
-
-    <style name="TextAppearance.Material.DialogWindowTitle">
-        <item name="textSize">20sp</item>
-        <item name="fontFamily">sans-serif-condensed-light</item>
-   </style>
 
 </resources>
