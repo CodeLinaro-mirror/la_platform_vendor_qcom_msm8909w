@@ -31,4 +31,7 @@
 <resources>
    <!-- Disable KeyguardService -->
    <bool name="config_enableKeyguardService">false</bool>
+
+   <!-- When true, show charging animation -->
+   <bool name="config_show_battery_charging_anim">false</bool>
 </resources>
