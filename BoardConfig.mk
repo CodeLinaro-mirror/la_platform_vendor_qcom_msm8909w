@@ -24,7 +24,7 @@ endif
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_KERNEL_APPEND_DTB := true
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := ${ANDROID_BUILD_TOP}/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androideabi-
-
+TOUCH_IDLE_PATH :=/sys/bus/i2c/devices/5-0046/enable_wakeup
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 

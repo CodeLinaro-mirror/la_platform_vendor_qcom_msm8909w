@@ -138,6 +138,9 @@ on boot
     start rmt_storage
     insmod /system/lib/modules/adsprpc.ko
 
+    # Allow powerHAL to write to sysfs
+    chown system system /sys/bus/i2c/devices/5-0046/enable_wakeup
+
 service wcnss-service /system/bin/wcnss_service
     class main
     user system
