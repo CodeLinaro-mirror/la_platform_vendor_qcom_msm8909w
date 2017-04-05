@@ -44,4 +44,9 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <style name="Theme.Material.Light.DarkActionBar">
         <item name="windowFullscreen">true</item>
     </style>
+    <style name="Theme.Material.Light">
+        <item name="windowNoTitle">true</item>
+        <item name="windowFullscreen">true</item>
+        <item name="windowActionBar">false</item>
+    </style>
 </resources>
