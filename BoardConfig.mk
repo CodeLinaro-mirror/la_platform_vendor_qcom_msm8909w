@@ -167,3 +167,5 @@ TARGET_HW_KEYMASTER_V03 := false
 # enable FIFO UI scheduling by default
 PRODUCT_PROPERTY_OVERRIDES += \
   sys.use_fifo_ui=1
+
+TARGET_RELEASETOOLS_EXTENSIONS := device/qcom/msm8909w/common
