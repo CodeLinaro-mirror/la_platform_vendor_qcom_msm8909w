@@ -172,7 +172,7 @@ PRODUCT_COPY_FILES += \
 
 # Sensor HAL conf file
 PRODUCT_COPY_FILES += \
-    device/qcom/msm8909w/sensors/hals.conf:system/etc/sensors/hals.conf
+    device/qcom/msm8909w/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
 
 # Set hardware type to watch
 PRODUCT_COPY_FILES += \
