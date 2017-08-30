@@ -56,4 +56,10 @@
        <item>"wlan0"</item>
        <item>"wigig0"</item>
    </string-array>
+<!-- default window inset isRound property -->
+    <bool name="config_windowIsRound">true</bool>
+
+<!-- default window showCircularMask property -->
+    <bool name="config_windowShowCircularMask">true</bool>
+
 </resources>
