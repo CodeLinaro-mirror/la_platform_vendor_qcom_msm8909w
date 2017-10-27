@@ -28,13 +28,18 @@ TOUCH_IDLE_PATH :=/sys/bus/i2c/devices/5-0046/enable_wakeup
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 
+TARGET_DISABLE_DASH := true
 -include $(QCPATH)/common/msm8909/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
+
+# set the cryptfs_hw directory path
+TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
+
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
 # to get rid of compilation error.
 TARGET_HAVE_HDMI_OUT := false
 TARGET_USES_OVERLAY := true
-TARGET_USES_PCI_RCS := true
+#TARGET_USES_PCI_RCS := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
@@ -46,8 +51,8 @@ AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
 BOOTLOADER_GCC_VERSION := arm-linux-androideabi-4.9
 BOOTLOADER_PLATFORM := msm8909# use msm8952 LK configuration
 
-TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
+#TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
+#TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
 TARGET_CPU_ABI  := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_CPU_VARIANT := cortex-a7
@@ -89,15 +94,21 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 
-#enabled DEX optimization for LAW
-ifeq ($(HOST_OS),linux)
-    ifeq ($(WITH_DEXPREOPT),)
-      WITH_DEXPREOPT := true
-      ifneq ($(TARGET_BUILD_VARIANT),user)
-        # Retain classes.dex in APK's for non-user builds
-        DEX_PREOPT_DEFAULT := nostripping
-      endif
-    endif
+##enabled DEX optimization for LAW
+#ifeq ($(HOST_OS),linux)
+#    ifeq ($(WITH_DEXPREOPT),)
+#      WITH_DEXPREOPT := true
+#      ifneq ($(TARGET_BUILD_VARIANT),user)
+#        # Retain classes.dex in APK's for non-user builds
+#        DEX_PREOPT_DEFAULT := nostripping
+#      endif
+#    endif
+#endif
+
+WITH_DEXPREOPT := false
+ifneq ($(TARGET_BUILD_VARIANT),user)
+  # Retain classes.dex in APK's for non-user builds
+  DEX_PREOPT_DEFAULT := nostripping
 endif
 
 BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk
@@ -105,14 +116,26 @@ BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 an
 
 BOARD_EGL_CFG := device/qcom/msm8909w/egl.cfg
 
-BOARD_BOOTIMAGE_PARTITION_SIZE := 0x01000000
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 20971520
+ifeq ($(ENABLE_VENDOR_IMAGE), true)
+TARGET_RECOVERY_FSTAB := device/qcom/msm8909w/recovery_vendor_variant.fstab
+else
+TARGET_RECOVERY_FSTAB := device/qcom/msm8909w/recovery.fstab
+endif
+
+BOARD_BOOTIMAGE_PARTITION_SIZE := 0x02000000
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x02000000
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1288491008
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 1860648960
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 1073741824 #1860648960
 BOARD_CACHEIMAGE_PARTITION_SIZE := 67108864
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 20971520
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
+ifeq ($(ENABLE_VENDOR_IMAGE), true)
+BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+TARGET_COPY_OUT_VENDOR := vendor
+BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+endif
 
 # Add NON-HLOS files for ota upgrade
 ADD_RADIO_FILES ?= true
@@ -122,10 +145,9 @@ PROTOBUF_SUPPORTED := false
 
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
-TARGET_USES_QCOM_BSP := true
 HWC_GPU_DIFF_CORD_COMPUTE := true
 
-TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
+#TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
 TARGET_INIT_VENDOR_LIB := libinit_msm
 TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 
@@ -143,8 +165,16 @@ TARGET_PER_MGR_ENABLED := true
 #Use dlmalloc instead of jemalloc for mallocs
 #MALLOC_IMPL := dlmalloc
 
-#Enable HW based full disk encryption
+#ifeq ($(TARGET_USES_AOSP), true)
 TARGET_HW_DISK_ENCRYPTION := false
+#else
+# SDClang configuration
+#SDCLANG := true
+#Enable HW based full disk encryption
+#TARGET_HW_DISK_ENCRYPTION := true
+#endif
+
+TARGET_VB_NOT_ENABLED := true
 
 #Enable SSC Feature
 TARGET_USES_SSC := true
@@ -154,18 +184,15 @@ USE_SENSOR_MULTI_HAL := false
 
 FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
 
+#Flag to be uses PM660 PMIC
+BOARD_HAVE_PM660 := true
+
 #add suffix variable to uniquely identify the board
 TARGET_BOARD_SUFFIX := w
-
-PRODUCT_PROPERTY_OVERRIDES += \
-  dalvik.vm.dex2oat-threads=4 \
-  dalvik.vm.boot-dex2oat-threads=4
 
 # Control flag between KM versions
 TARGET_HW_KEYMASTER_V03 := false
 
-# enable FIFO UI scheduling by default
-PRODUCT_PROPERTY_OVERRIDES += \
-  sys.use_fifo_ui=1
 
-TARGET_RELEASETOOLS_EXTENSIONS := device/qcom/msm8909w/common
+TARGET_RELEASETOOLS_EXTENSIONS := device/qcom/common
+

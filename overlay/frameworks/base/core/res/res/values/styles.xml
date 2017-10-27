@@ -38,9 +38,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <style name="Theme.Material.Light.NoActionBar">
         <item name="android:windowSwipeToDismiss">true</item>
     </style>
-    <style name="Theme.Material.Light.NoActionBar">
-        <item name="android:windowSwipeToDismiss">true</item>
-    </style>
     <style name="Theme.Material.Light">
         <item name="android:windowSwipeToDismiss">true</item>
         <item name="windowActionBar">false</item>
