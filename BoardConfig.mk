@@ -23,8 +23,10 @@ endif
 
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_KERNEL_APPEND_DTB := true
-TARGET_KERNEL_CROSS_COMPILE_PREFIX := ${ANDROID_BUILD_TOP}/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androideabi-
-TOUCH_IDLE_PATH :=/sys/bus/i2c/devices/5-0046/enable_wakeup
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(PWD)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
+
+USE_CLANG_PLATFORM_BUILD := true
+
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 
@@ -34,6 +36,8 @@ TARGET_COMPILE_WITH_MSM_KERNEL := true
 
 # set the cryptfs_hw directory path
 TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
+
+TARGET_USES_QCOM_DISPLAY_BSP := true
 
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
 # to get rid of compilation error.
@@ -48,7 +52,7 @@ TARGET_NO_RPC := true
 GET_FRAMEBUFFER_FORMAT_FROM_HWC := false
 AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
 
-BOOTLOADER_GCC_VERSION := arm-linux-androideabi-4.9
+BOOTLOADER_GCC_VERSION := arm-eabi-4.8
 BOOTLOADER_PLATFORM := msm8909# use msm8952 LK configuration
 
 #TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
@@ -94,17 +98,6 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 
-##enabled DEX optimization for LAW
-#ifeq ($(HOST_OS),linux)
-#    ifeq ($(WITH_DEXPREOPT),)
-#      WITH_DEXPREOPT := true
-#      ifneq ($(TARGET_BUILD_VARIANT),user)
-#        # Retain classes.dex in APK's for non-user builds
-#        DEX_PREOPT_DEFAULT := nostripping
-#      endif
-#    endif
-#endif
-
 WITH_DEXPREOPT := false
 ifneq ($(TARGET_BUILD_VARIANT),user)
   # Retain classes.dex in APK's for non-user builds
@@ -112,7 +105,6 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
 endif
 
 BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk
-#BOARD_KERNEL_SEPARATED_DT := true
 
 BOARD_EGL_CFG := device/qcom/msm8909w/egl.cfg
 
@@ -128,6 +120,7 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1288491008
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 1073741824 #1860648960
 BOARD_CACHEIMAGE_PARTITION_SIZE := 67108864
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 20971520
+BOARD_OEMIMAGE_PARTITION_SIZE := 268435456
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
@@ -136,6 +129,7 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 endif
+
 
 # Add NON-HLOS files for ota upgrade
 ADD_RADIO_FILES ?= true
@@ -164,15 +158,16 @@ TARGET_PER_MGR_ENABLED := true
 
 #Use dlmalloc instead of jemalloc for mallocs
 #MALLOC_IMPL := dlmalloc
+MALLOC_SVELTE := true
 
-#ifeq ($(TARGET_USES_AOSP), true)
+ifeq ($(TARGET_USES_AOSP), true)
 TARGET_HW_DISK_ENCRYPTION := false
-#else
+else
 # SDClang configuration
-#SDCLANG := true
+SDCLANG := true
 #Enable HW based full disk encryption
-#TARGET_HW_DISK_ENCRYPTION := true
-#endif
+TARGET_HW_DISK_ENCRYPTION := true
+endif
 
 TARGET_VB_NOT_ENABLED := true
 

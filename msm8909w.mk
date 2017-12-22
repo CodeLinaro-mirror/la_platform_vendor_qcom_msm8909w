@@ -23,9 +23,6 @@ TARGET_SUPPORTS_WEARABLES := true
 # Enable features in video HAL that can compile only on this platform
 TARGET_USES_MEDIA_EXTENSIONS := true
 
-#for n compilation
-MALLOC_SVELTE := true
-
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
@@ -47,7 +44,7 @@ ifeq ($(ENABLE_VENDOR_IMAGE), true)
 TARGET_USES_QTIC := false
 endif
 
-TARGET_USES_QTIC_EXTENSION := true 
+TARGET_USES_QTIC_EXTENSION := true
 #for android_filesystem_config.h
 PRODUCT_PACKAGES += \
     fs_config_files
@@ -66,7 +63,7 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
 # media_profiles and media_codecs xmls for msm8909
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
 PRODUCT_COPY_FILES += device/qcom/msm8909w/media/media_profiles_8909.xml:system/etc/media_profiles.xml \
-                      device/qcom/msm8909w/media/media_profiles_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
+                      device/qcom/msm8909w/media/media_profiles_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml \
                       device/qcom/msm8909w/media/media_codecs_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
                       device/qcom/msm8909w/media/media_codecs_performance_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml
 endif
@@ -78,9 +75,10 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8909w/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
 PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.vidc.disable.split.mode=1
        dalvik.vm.heapgrowthlimit=128m \
        dalvik.vm.heapminfree=6m \
-       ro.config.low_ram=true
+       ro.config.low_ram=false
 
 $(call inherit-product, device/qcom/common/common.mk)
 
@@ -188,7 +186,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     wpa_supplicant_overlay.conf \
     p2p_supplicant_overlay.conf
-
 #for wlan
    PRODUCT_PACKAGES += \
        wificond \
@@ -228,8 +225,7 @@ PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-service \
 
 # Defined the locales
-PRODUCT_LOCALES += th_TH vi_VN tl_PH hi_IN ar_EG ru_RU tr_TR pt_BR bn_IN mr_IN ta_IN te_IN zh_HK \
-        in_ID my_MM km_KH sw_KE uk_UA pl_PL sr_RS sl_SI fa_IR kn_IN ml_IN ur_IN gu_IN or_IN en_ZA zh_CN
+PRODUCT_LOCALES := en_US
 
 # Add the overlay path
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res-overlay \
@@ -256,10 +252,6 @@ PRODUCT_SUPPORTS_VERITY := false
 PRODUCT_PACKAGES += \
     vendor.display.color@1.0-service \
     vendor.display.color@1.0-impl
-
-# Fingerprint feature
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.fingerprint.xml:system/etc/permissions/android.hardware.fingerprint.xml \
 
 # Power
 PRODUCT_PACKAGES += \
