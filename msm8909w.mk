@@ -8,8 +8,6 @@ BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_BT_HAL := hardware/qcom/bt
 BOARD_WLAN_HAL := hardware/qcom/wlan
 
-TARGET_HAS_LOW_RAM := true
-
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
@@ -80,7 +78,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1
        dalvik.vm.heapgrowthlimit=128m \
        dalvik.vm.heapminfree=6m \
-       ro.config.low_ram=true
+       ro.config.low_ram=false
 
 $(call inherit-product, device/qcom/common/common.mk)
 
