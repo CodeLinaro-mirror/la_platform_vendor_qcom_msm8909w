@@ -1,3 +1,8 @@
+BOARD_COMMON_DIR := device/qcom/common
+BOARD_SEPOLICY_8909W_DIR := device/qcom/sepolicy
+BOARD_OPENSOURCE_DIR := device/qcom/opensource
+BOARD_DLKM_DIR := device/qcom/common/dlkm
+
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
