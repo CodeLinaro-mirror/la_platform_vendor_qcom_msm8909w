@@ -33,7 +33,7 @@ BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 
 TARGET_DISABLE_DASH := true
--include $(QCPATH)/common/msm8909go/BoardConfigVendor.mk
+-include $(QCPATH)/common/msm8909/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 
 # set the cryptfs_hw directory path
@@ -101,12 +101,12 @@ BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 
 BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk
 
-BOARD_EGL_CFG := device/qcom/msm8909go/egl.cfg
+BOARD_EGL_CFG := device/qcom/msm8909w/egl.cfg
 
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
-TARGET_RECOVERY_FSTAB := device/qcom/msm8909go/recovery_vendor_variant.fstab
+TARGET_RECOVERY_FSTAB := device/qcom/msm8909w/recovery_vendor_variant.fstab
 else
-TARGET_RECOVERY_FSTAB := device/qcom/msm8909go/recovery.fstab
+TARGET_RECOVERY_FSTAB := device/qcom/msm8909w/recovery.fstab
 endif
 
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x02000000
@@ -139,7 +139,7 @@ TARGET_USES_NEW_ION_API :=true
 TARGET_INIT_VENDOR_LIB := libinit_msm
 TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 
-#Add support for firmare upgrade on msm8909go
+#Add support for firmare upgrade on msm8909w
 HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE := true
 
 #Enable peripheral manager
