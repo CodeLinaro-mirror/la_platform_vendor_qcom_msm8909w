@@ -1,2 +1,2 @@
 PRODUCT_MAKEFILES := \
-	$(LOCAL_DIR)/msm8909go.mk
+	$(LOCAL_DIR)/msm8909w.mk
