@@ -49,7 +49,7 @@ sys.hwc.gpu_perf_mode=1
 #lpa.decode=false
 #lpa.use-stagefright=true
 #persist.speaker.prot.enable=false
-
+ro.sf.disable_triple_buffer=0
 #
 # system props for the cne module
 #
