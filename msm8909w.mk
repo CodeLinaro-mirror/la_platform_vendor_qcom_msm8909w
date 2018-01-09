@@ -78,7 +78,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1
        dalvik.vm.heapgrowthlimit=128m \
        dalvik.vm.heapminfree=6m \
-       ro.config.low_ram=false
+       ro.config.low_ram=true
 
 $(call inherit-product, device/qcom/common/common.mk)
 
