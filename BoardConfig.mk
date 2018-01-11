@@ -178,6 +178,8 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
   DEX_PREOPT_DEFAULT := nostripping
 endif
 
+TARGET_EXCLUDES_DISPLAY_PP := true
+
 #enabled DEX optimization for LAW
 ifeq ($(HOST_OS),linux)
     WITH_DEXPREOPT := true
