@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2014, 2017, The Linux Foundation. All rights reserved.
+# Copyright (c) 2013-2014, The Linux Foundation. All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -45,10 +45,10 @@ on fs
     # results in failure to launch late-start class.
 
     wait /dev/block/bootdevice/by-name/cache
-    mount ext4 /dev/block/bootdevice/by-name/cache /cache nosuid nodev barrier=1
+    mount ext4 /dev/block/bootdevice/by-name/cache /cache noatime nosuid nodev barrier=1
 
     wait /dev/block/bootdevice/by-name/persist
-    mount ext4 /dev/block/bootdevice/by-name/persist /persist nosuid nodev barrier=1
+    mount ext4 /dev/block/bootdevice/by-name/persist /persist noatime nosuid nodev barrier=1
     mkdir /persist/data 0700 system system
     restorecon_recursive /persist
 
@@ -147,16 +147,13 @@ on boot
     start rmt_storage
     insmod /system/lib/modules/adsprpc.ko
 
-    # Allow powerHAL to write to sysfs
-    chown system system /sys/bus/i2c/devices/5-0046/enable_wakeup
-
 service wcnss-service /system/vendor/bin/wcnss_service
     class main
     user system
     group system wifi radio
     oneshot
 
-service ppd /system/vendor/bin/mm-pp-dpps
+service ppd /system/vendor/bin/mm-pp-daemon
     class late_start
     disabled
     user system
@@ -167,18 +164,6 @@ service per_mgr /system/vendor/bin/pm-service
     class core
     user system
     group system
-
-service perffeedbackd /system/vendor/bin/perffeedbackd
-   class main
-   user system
-   group system
-   disabled
-
-on property:init.svc.surfaceflinger=stopped
-    stop ppd
-
-on property:init.svc.surfaceflinger=running
-    start ppd
 
 service imsstarter /vendor/bin/init.qti.ims.sh
     class main
@@ -210,8 +195,7 @@ on property:vendor.ims.QMI_DAEMON_STATUS=1
 service ims_rtp_daemon /system/vendor/bin/ims_rtp_daemon
    class main
    user system
-   socket ims_rtpd stream 0660 system radio
-   group radio diag inet log
+   group radio diag log inet
    disabled
 
 service vendor.imsrcsservice /system/vendor/bin/imsrcsd

@@ -21,6 +21,8 @@ ifeq ($(TARGET_ARCH),)
 TARGET_ARCH := arm
 endif
 
+TARGET_BOARD_SUFFIX := w
+
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_KERNEL_APPEND_DTB := true
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(PWD)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
@@ -50,10 +52,9 @@ TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
 TARGET_NO_RPC := true
 GET_FRAMEBUFFER_FORMAT_FROM_HWC := false
-AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
 
 BOOTLOADER_GCC_VERSION := arm-eabi-4.8
-BOOTLOADER_PLATFORM := msm8909# use msm8952 LK configuration
+BOOTLOADER_PLATFORM := msm8909# use msm8909 LK configuration
 
 #TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
 #TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
@@ -68,12 +69,12 @@ TARGET_HARDWARE_3D := false
 TARGET_BOARD_PLATFORM := msm8909
 TARGET_BOOTLOADER_BOARD_NAME := msm8909
 
+BOARD_SECCOMP_POLICY := device/qcom/$(TARGET_BOARD_PLATFORM)/seccomp
+
 BOARD_KERNEL_BASE        := 0x80000000
 BOARD_KERNEL_PAGESIZE    := 2048
 BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
 BOARD_RAMDISK_OFFSET     := 0x02000000
-
-BOARD_SECCOMP_POLICY := device/qcom/msm8909w/seccomp
 
 TARGET_USES_UNCOMPRESSED_KERNEL := false
 
@@ -98,12 +99,6 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 
-WITH_DEXPREOPT := false
-ifneq ($(TARGET_BUILD_VARIANT),user)
-  # Retain classes.dex in APK's for non-user builds
-  DEX_PREOPT_DEFAULT := nostripping
-endif
-
 BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk
 
 BOARD_EGL_CFG := device/qcom/msm8909w/egl.cfg
@@ -117,9 +112,9 @@ endif
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x02000000
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x02000000
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1288491008
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 1073741824 #1860648960
-BOARD_CACHEIMAGE_PARTITION_SIZE := 67108864
-BOARD_PERSISTIMAGE_PARTITION_SIZE := 20971520
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 1073741824
+BOARD_CACHEIMAGE_PARTITION_SIZE := 115343360
+BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
 BOARD_OEMIMAGE_PARTITION_SIZE := 268435456
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
@@ -139,19 +134,13 @@ PROTOBUF_SUPPORTED := false
 
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
-HWC_GPU_DIFF_CORD_COMPUTE := true
 
 #TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
 TARGET_INIT_VENDOR_LIB := libinit_msm
 TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 
-#Add support for firmare upgrade on msm8909
-HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE := true
-
 #Add support for firmare upgrade on msm8909w
-HAVE_ITE_TECH_FW_UPGRADE := true
-
-TARGET_LDPRELOAD := libNimsWrap.so
+HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE := true
 
 #Enable peripheral manager
 TARGET_PER_MGR_ENABLED := true
@@ -169,7 +158,7 @@ SDCLANG := true
 TARGET_HW_DISK_ENCRYPTION := true
 endif
 
-TARGET_VB_NOT_ENABLED := true
+#TARGET_VB_NOT_ENABLED := true
 
 #Enable SSC Feature
 TARGET_USES_SSC := true
@@ -177,17 +166,23 @@ TARGET_USES_SSC := true
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := false
 
+#Disable SSC Feature
+TARGET_USES_SSC := false
+
 FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
-
-#Flag to be uses PM660 PMIC
-BOARD_HAVE_PM660 := true
-
-#add suffix variable to uniquely identify the board
-TARGET_BOARD_SUFFIX := w
 
 # Control flag between KM versions
 TARGET_HW_KEYMASTER_V03 := false
 
+BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 
-TARGET_RELEASETOOLS_EXTENSIONS := device/qcom/common
+ifneq ($(TARGET_BUILD_VARIANT),user)
+  # Retain classes.dex in APK's for non-user builds
+  DEX_PREOPT_DEFAULT := nostripping
+endif
 
+ifeq ($(HOST_OS),linux)
+    ifeq ($(WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY),)
+        WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
+    endif
+endif

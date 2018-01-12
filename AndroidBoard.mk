@@ -130,13 +130,6 @@ LOCAL_SRC_FILES    := $(LOCAL_MODULE)
 LOCAL_MODULE_PATH  := $(TARGET_OUT_KEYLAYOUT)
 include $(BUILD_PREBUILT)
 
-include $(CLEAR_VARS)
-LOCAL_MODULE       := pixart_pat9125.idc
-LOCAL_MODULE_TAGS  := optional eng
-LOCAL_MODULE_CLASS := ETC
-LOCAL_SRC_FILES    := $(LOCAL_MODULE)
-include $(BUILD_PREBUILT)
-
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
 include $(CLEAR_VARS)
 LOCAL_MODULE       := wpa_supplicant_overlay.conf
@@ -209,11 +202,11 @@ $(shell  mkdir -p $(TARGET_OUT_VENDOR)/firmware; \
 #----------------------------------------------------------------------
 # extra images
 #----------------------------------------------------------------------
-include $(BOARD_COMMON_DIR)/generate_extra_images.mk
+include device/qcom/common/generate_extra_images.mk
 
 #----------------------------------------------------------------------
 # pick up additional files for Tiny Android builds
 #----------------------------------------------------------------------
 ifeq ($(BUILD_TINY_ANDROID), true)
-include $(BOARD_COMMON_DIR)/rootdir/Android.mk
+include device/qcom/common/rootdir/Android.mk
 endif

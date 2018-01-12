@@ -1,5 +1,5 @@
 #
-# system.prop for msm8909
+# system.prop for msm8909go
 #
 
 #rild.libpath=/system/lib/libreference-ril.so
@@ -16,8 +16,10 @@ persist.rild.nitz_short_ons_2=
 persist.rild.nitz_short_ons_3=
 ril.subscription.types=NV,RUIM
 DEVICE_PROVISIONED=1
-# Start in cdma mode
-ro.telephony.default_network=9
+#
+# Set network mode to (T/L/G/W/1X/EVDO, T/G/W/L) for 7+5 mode device on DSDS mode
+#
+ro.telephony.default_network=22,20
 
 #Enable Camera1 API for VT calls
 persist.vendor.qti.telephony.vt_cam_interface=1
@@ -28,8 +30,9 @@ debug.egl.hw=1
 debug.sf.latch_unsignaled=1
 debug.sf.disable_backpressure=1
 #debug.composition.type=dyn
-debug.hwc.dynThreshold=2.5
+debug.hwc.dynThreshold=4.5
 debug.mdpcomp.logs=0
+dalvik.vm.heapsize=36m
 dalvik.vm.zygotemaxfailedboots=5
 dev.pm.dyn_samplingrate=1
 persist.demo.hdmirotationlock=false
@@ -71,7 +74,7 @@ mm.enable.qcom_parser=262143
 media.stagefright.use-awesome=false
 
 #
-#Disable split mode for 8909
+#Disable split mode for 8909go
 vendor.vidc.disable.split.mode=1
 #
 
@@ -92,7 +95,7 @@ persist.timed.enable=true
 ro.opengles.version=196608
 
 # System property for cabl
-ro.qualcomm.cabl=2
+#ro.qualcomm.cabl=2
 
 # Property to enable display default color mode
 vendor.display.enable_default_color_mode=1
@@ -132,7 +135,7 @@ ro.qc.sdk.audio.fluencetype=none
 persist.audio.fluence.voicecall=true
 persist.audio.fluence.voicerec=false
 persist.audio.fluence.speaker=true
-#Set for msm8909
+#Set for msm8909go
 tunnel.audio.encode = false
 ro.config.low_ram=true
 #Buffer size in kbytes for compress offload playback
@@ -213,6 +216,8 @@ ro.vendor.qti.sys.fw.bservice_age=5000
 #set device emmc size
 ro.emmc_size=8GB
 
+#Split A2DP
+persist.bt.enable.splita2dp=false
 #DPI change for 8909 wearables
 ro.sf.lcd_density=160
 #Disable sensors
@@ -223,25 +228,9 @@ ro.qti.sensors.tilt=false
 ro.qti.sensors.tilt_detector=false
 ro.qti.sensors.tap=false
 
-#Enable WearQSTA
-ro.sensors.wearqstp=1
-
-#WearQSTA Wakelock by default disabled
-ro.sensors.wearqstp.lock=0
-
 #Enable sensors
 ro.qti.sensors.qheart=true
 ro.qti.sensors.wrist_tilt=true
 
 #reduce background apps limit to 16 on wearables
 ro.sys.fw.bg_apps_limit=16
-
-#Enable delay service restart
-ro.am.reschedule_service=true
-
-#Enable feedback driven core_ctl
-ro.qti.userspacectl=true
-qemu.hw.mainkeys=0
-
-#Split A2DP
-persist.bt.enable.splita2dp=false
