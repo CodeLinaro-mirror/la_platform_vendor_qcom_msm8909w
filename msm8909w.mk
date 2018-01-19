@@ -20,10 +20,10 @@ TARGET_SUPPORTS_WEARABLES := true
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
-TARGET_USES_NQ_NFC := true
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
+TARGET_USES_NQ_NFC := true
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909w/overlay
 
