@@ -166,9 +166,6 @@ TARGET_USES_SSC := true
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := false
 
-#Disable SSC Feature
-TARGET_USES_SSC := false
-
 FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
 
 # Control flag between KM versions
