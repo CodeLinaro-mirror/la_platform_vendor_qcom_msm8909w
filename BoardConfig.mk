@@ -178,10 +178,10 @@ ifneq ($(TARGET_BUILD_VARIANT),user)
   DEX_PREOPT_DEFAULT := nostripping
 endif
 
+#enabled DEX optimization for LAW
 ifeq ($(HOST_OS),linux)
-    ifeq ($(WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY),)
-        WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
-    endif
+    WITH_DEXPREOPT := true
+    WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
 endif
 
 #Flag to be uses PM660 PMIC
