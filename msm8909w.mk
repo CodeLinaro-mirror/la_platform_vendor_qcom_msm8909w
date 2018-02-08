@@ -74,8 +74,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1
 
 PRODUCT_PROPERTY_OVERRIDES += \
-       dalvik.vm.heapgrowthlimit=128m \
-       dalvik.vm.heapminfree=6m \
+       dalvik.vm.heapgrowthlimit=96m \
+       dalvik.vm.heapminfree=512k \
        ro.config.low_ram=true
 
 PRODUCT_PROPERTY_OVERRIDES += \

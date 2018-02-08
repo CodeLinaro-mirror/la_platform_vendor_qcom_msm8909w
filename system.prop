@@ -234,5 +234,8 @@ ro.qti.sensors.tap=false
 ro.qti.sensors.qheart=true
 ro.qti.sensors.wrist_tilt=true
 
-#reduce background apps limit to 16 on wearables
-ro.sys.fw.bg_apps_limit=16
+# Reduce background apps limit to 16 on wearables
+ro.vendor.qti.sys.fw.bg_apps_limit=16
+
+# Disable memcg for lmk
+ro.lmk.enable_memcg=false
