@@ -68,4 +68,10 @@
    <integer name="config_defaultUiModeType">6</integer>
    <!-- The small screens of watch devices makes multi-window support undesireable. -->
    <bool name="config_supportsMultiWindow">false</bool>
+
+   <!-- Control the behavior when the user panic presses the back button.
+        0 - Nothing
+        1 - Go to home
+   -->
+   <integer name="config_backPanicBehavior">1</integer>
 </resources>
