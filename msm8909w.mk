@@ -81,6 +81,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
        persist.radio.multisim.config=ssss
 
+# Disable virtual display support
+PRODUCT_PROPERTY_OVERRIDES += \
+       debug.sdm.support_writeback=0
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8909w
