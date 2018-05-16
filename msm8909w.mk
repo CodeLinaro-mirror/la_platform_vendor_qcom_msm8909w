@@ -82,6 +82,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
        persist.radio.multisim.config=ssss
 
+# Notify if display support dynamic bandwidth mode
+PRODUCT_PROPERTY_OVERRIDES += \
+       display.dyn.bw.support=0
+
 # Disable virtual display support
 PRODUCT_PROPERTY_OVERRIDES += \
        debug.sdm.support_writeback=0
